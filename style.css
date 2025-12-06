@@ -1,0 +1,214 @@
+/* --- Variables & Reset --- */
+:root {
+    --bg-dark: #0a0a0a; /* Nền tối sâu */
+    --bg-card: #141414; /* Nền card sáng hơn một chút */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --accent: #ff4757; /* Màu đỏ tươi hơn, hiện đại hơn */
+    --accent-glow: rgba(255, 71, 87, 0.2);
+    --border-color: #2a2a2a;
+    --font-main: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden; /* Tránh thanh cuộn ngang */
+}
+
+/* --- Terminal Intro Styles (Giữ lại hiệu ứng ngầu) --- */
+#intro-terminal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    font-family: var(--font-code);
+}
+.terminal-content { font-size: 1.1rem; color: var(--text-main); }
+.prompt { color: var(--accent); margin-right: 10px; font-weight: bold; }
+.cursor { animation: blink 1s infinite; color: var(--accent); }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* --- Helper Classes --- */
+.hidden { display: none; }
+
+/* Hiệu ứng xuất hiện nhẹ nhàng */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Layout Chính --- */
+.noise-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Dùng noise nhẹ hơn để đỡ bị bẩn */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.07'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1;
+}
+
+.main-wrapper {
+    width: 92%; /* Sử dụng % để linh hoạt hơn */
+    /* CHANGE: Tăng max-width để lấp đầy khoảng trống */
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 80px 0;
+    z-index: 2;
+    position: relative;
+}
+
+/* --- Header / Hero --- */
+.hero-section {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.profile-container {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 25px;
+}
+
+.img-frame {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    /* CHANGE: Viền đỏ nhẹ, có glow */
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* CHANGE: Bỏ grayscale, ảnh hiển thị màu gốc */
+.img-frame img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    /* filter: grayscale(100%); <-- ĐÃ BỎ DÒNG NÀY */
+}
+
+/* Status Badge */
+.status-badge {
+    position: absolute;
+    bottom: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-card);
+    border: 1px solid var(--accent-glow);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600;
+    white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    color: var(--text-main);
+}
+.dot {
+    width: 8px; height: 8px;
+    background-color: #2ed573; /* Green for active status */
+    border-radius: 50%;
+    box-shadow: 0 0 8px #2ed573;
+}
+
+h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+.role { font-size: 1.2rem; font-weight: 500; color: var(--text-muted); margin-bottom: 25px; }
+
+/* Terminal Slogan */
+.terminal-box {
+    background: #111;
+    border: 1px solid var(--border-color);
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    margin-bottom: 35px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+}
+.cmd { color: var(--accent); margin-right: 10px; }
+.str { color: #7bed9f; /* Màu xanh lá mạ cho string */ }
+
+/* Social Links */
+.social-links { font-size: 1rem; color: var(--text-muted); }
+.social-links a {
+    color: var(--text-main); text-decoration: none; font-weight: 600;
+    transition: color 0.2s; margin: 0 5px;
+}
+.social-links a:hover { color: var(--accent); }
+.social-links i { margin-right: 6px; color: var(--text-muted); transition: color 0.2s;}
+.social-links a:hover i { color: var(--accent); }
+.divider { margin: 0 12px; opacity: 0.3; color: var(--accent); }
+
+/* --- Grid Layout (Cân chỉnh lại) --- */
+.content-grid {
+    display: grid;
+    /* CHANGE: Điều chỉnh tỉ lệ cột và khoảng cách */
+    grid-template-columns: 1fr 1.2fr; 
+    gap: 60px; 
+    align-items: start;
+}
+
+/* Section Styling */
+.block-section { margin-bottom: 50px; }
+.block-section h3 {
+    font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--text-muted); margin-bottom: 25px;
+    display: flex; align-items: center; gap: 12px;
+    font-weight: 700;
+}
+.block-section h3 i { color: var(--accent); font-size: 1rem; }
+
+/* Tech Stack Pills (Thêm màu sắc phân loại) */
+.tech-list { display: flex; flex-wrap: wrap; gap: 10px; }
+.tech-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 8px 14px; border-radius: 6px;
+    font-size: 0.9rem; font-family: var(--font-code); font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+    transition: all 0.2s;
+}
+.tech-item i { color: var(--text-muted); }
+/* Màu nhấn khi hover cho từng loại skill */
+.tech-item.dev:hover { border-color: #3742fa; } /* Blue */
+.tech-item.front:hover { border-color: #ffa502; } /* Orange */
+.tech-item.ai:hover { border-color: #ff4757; } /* Red */
+.tech-item.mobile:hover { border-color: #2ed573; } /* Green */
+.tech-item:hover i { color: var(--text-main); }
+
+
+/* Project Card */
+.project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 30px; border-radius: 16px;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+}
+/* Hiệu ứng hover card hiện đại */
+.project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px -10px rgba(255, 71, 87, 0.3);
+}
+
+.project-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 15px;
+}
+.project-header h4 { font-size: 1.3rem; font-weight: 700; }
+.badge {
+    background: rgba(255, 71, 87, 0.1); color: var(--accent);
+    padding: 4px 10px; border-radius: 4px;
+    font-size: 0.
